@@ -1,0 +1,94 @@
+name: stream
+
+services:
+  aiometadata:
+    image: ghcr.io/cedya77/aiometadata:latest
+    container_name: aiometadata
+    restart: unless-stopped
+    ports:
+      - "3232:3000"
+    init: true
+    environment:
+      - HOST_NAME=http://192.168.0.101:3232
+      - DATABASE_URI=sqlite://addon/data/db.sqlite
+      - REDIS_URL=redis://aiometadata_redis:6379
+      - META_TTL=21600
+    env_file:
+      - .env
+    volumes:
+      - ${DOCKER_DATA_DIR}/aiometadata/data:/app/addon/data
+      - ./aiometadata/getTmdb.ts:/app/addon/lib/getTmdb.ts
+    depends_on:
+      aiometadata_redis:
+        condition: service_healthy
+    tty: true
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "wget",
+          "--no-verbose",
+          "--tries=1",
+          "--spider",
+          "http://localhost:3000/health",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  aiometadata_redis:
+    image: redis:latest
+    container_name: aiometadata_redis
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ${DOCKER_DATA_DIR}/aiometadata/cache:/data
+    command: redis-server --appendonly yes --save 3600 1
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ftpbd:
+    container_name: ftpbd
+    build: ./sources/ftpbd
+    restart: unless-stopped
+    ports:
+      - 7001:${PORT}
+    env_file:
+      - .env
+    develop:
+      watch:
+        - action: rebuild
+          path: ./sources/ftpbd
+        - action: rebuild
+          path: ./sources/ftpbd/tsconfig.json
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest
+    container_name: aiostreams
+    restart: unless-stopped
+    ports:
+      - 8080:${PORT}
+    env_file:
+      - .env
+    environment:
+      - BASE_URL=http://192.168.0.101:8080
+    volumes:
+      - ./aiostream/data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
