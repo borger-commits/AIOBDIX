@@ -1,0 +1,17 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+catalog:
+  "@stremio-addon/node-express": ^1.0.0
+  "@stremio-addon/sdk": ^1.1.0
+  "@stremio-addon/zod": ^1.1.0
+  "@types/express": ^5.0.3
+  express: ^5.1.0
+  tsx: ^4.23.15
+  typescript: ^5.9.2
+  zod: ^4.6.7
+syncInjectedDepsAfterScripts:
+  - build
+injectWorkspacePackages: true
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,26 @@
+{
+  "name": "@stream/ftpbd",
+  "version": "3.0.0",
+  "description": "Fetches content from FTPBD index servers.",
+  "main": "dist/server.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "PORT=3000 tsx watch --conditions=development src/server.ts",
+    "seed": "tsx data/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server.js"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stremio-addon/node-express": "catalog:",
+    "@stremio-addon/sdk": "catalog:",
+    "@stremio-addon/zod": "catalog:",
+    "express": "catalog:",
+    "zod": "catalog:",
+    "@stream/shared": "workspace:*",
+    "@stream/utils": "workspace:*"
+  }
+}

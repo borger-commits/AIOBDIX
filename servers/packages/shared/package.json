@@ -1,0 +1,24 @@
+{
+  "name": "@stream/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./health.js": {
+      "development": "./src/health.ts",
+      "types": "./src/health.ts",
+      "default": "./dist/health.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@stremio-addon/sdk": "catalog:",
+    "zod": "catalog:"
+  }
+}

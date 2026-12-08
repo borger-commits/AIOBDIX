@@ -6,7 +6,7 @@ services:
     container_name: aiometadata
     restart: unless-stopped
     ports:
-      - "3232:3000"
+      - ${AIOMETADATA_PORT}:${PORT}
     init: true
     environment:
       - HOST_NAME=http://192.168.0.101:3232
@@ -54,30 +54,28 @@ services:
 
   ftpbd:
     container_name: ftpbd
-    build: ./sources/ftpbd
+    image: ftpbd:latest
+    build:
+      context: ./servers
+      dockerfile: Dockerfile
+      args:
+        APP: ftpbd
+    restart: unless-stopped
+    env_file:
+      - .env
+  ctgmovies:
+    container_name: ctgmovies
+    image: ctgmovies:latest
+    build:
+      context: ./servers
+      dockerfile: Dockerfile
+      args:
+        APP: ctgmovies
     restart: unless-stopped
     ports:
       - 7001:${PORT}
     env_file:
       - .env
-    develop:
-      watch:
-        - action: rebuild
-          path: ./sources/ftpbd
-        - action: rebuild
-          path: ./sources/ftpbd/tsconfig.json
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-
-  redis:
-    image: redis:7-alpine
-    container_name: redis
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 3s
-      retries: 5
   aiostreams:
     image: ghcr.io/viren070/aiostreams:latest
     container_name: aiostreams
@@ -90,5 +88,3 @@ services:
       - BASE_URL=http://192.168.0.101:8080
     volumes:
       - ./aiostream/data:/app/data
-    extra_hosts:
-      - "host.docker.internal:host-gateway"

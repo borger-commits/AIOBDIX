@@ -1,0 +1,12 @@
+// packages/shared/tsconfig.json
+{
+  "extends": "../../base.tsconfig.json",
+
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "composite": true,
+    "noEmit": false,
+  },
+  "include": ["src"],
+}

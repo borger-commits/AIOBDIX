@@ -673,8 +673,7 @@ export async function tvInfo(params: any, config: UserConfig) {
         "GET",
         null,
         config,
-      ),
-    process.env.META_TTL,
+      ),24 * 60 * 60
   );
 }
 
@@ -1771,7 +1770,8 @@ export async function seasonInfo(params: any, config: UserConfig) {
         null,
         config,
       ).then(normalizeTmdbSeasonForCache),
-    24 * 60 * 60,
+        process.env.META_TTL,
+
   );
 }
 

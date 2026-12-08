@@ -1,0 +1,14 @@
+{
+  "name": "stream-addons",
+  "private": true,
+  "scripts": {
+    "dev:ftpbd": "pnpm --filter ftpbd dev",
+    "dev:ctgmovies": "pnpm --filter ctgmovies dev",
+    "build:watch": "tsc -b --watch"
+  },
+  "devDependencies": {
+    "@types/express": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}
