@@ -19,7 +19,8 @@ export async function getMeta({ id, type }: { id: string; type: ContentType }) {
     console.error("No metadata found", response.error);
     return null;
   }
-  const { name, genres, year, _providerArt } = response.data.meta;
+  const { name, genres, year, _providerArt, description, videos } =
+    response.data.meta;
   const slug = name
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -36,5 +37,7 @@ export async function getMeta({ id, type }: { id: string; type: ContentType }) {
     ep: type === "series" ? String(id.split(":")[2]).padStart(2, "0") : null,
     genres,
     lang: _providerArt.originalLanguage,
+    videos,
+    description,
   };
 }

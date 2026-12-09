@@ -1,3 +1,5 @@
+import { normalize } from "./index.js";
+
 export function isVideoFile(value: string) {
   const VIDEO_EXTENSIONS = [
     ".mp4",
@@ -14,7 +16,22 @@ export function isVideoFile(value: string) {
   const cleanValue = value.toLowerCase().split("?")[0].split("#")[0];
   return VIDEO_EXTENSIONS.some((ext) => cleanValue.endsWith(ext));
 }
-
+export function isSubtitleFile(value: string) {
+  const SUBTITLE_EXTENSIONS = [
+    ".srt",
+    ".vtt",
+    ".ass",
+    ".ssa",
+    ".sub",
+    ".idx",
+    ".sup",
+    ".smi",
+    ".ttml",
+    ".dfxp",
+  ];
+  const cleanValue = value.toLowerCase().split("?")[0].split("#")[0];
+  return SUBTITLE_EXTENSIONS.some((ext) => cleanValue.endsWith(ext));
+}
 export function filterTargets({
   targets,
   filters,
@@ -27,19 +44,11 @@ export function filterTargets({
   byVideo?: boolean;
 }) {
   try {
-    const normalize = (value: string) =>
-      decodeURIComponent(value)
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, "");
-
-    const getTokens = (currentfilters: string[]) =>
-      currentfilters
+    const search = (currentfilters: string[]) => {
+      const normalizedFilters = currentfilters
         .flatMap((filter) => filter.split(/\s+/))
         .map(normalize)
         .filter(Boolean);
-
-    const search = (currentfilters: string[]) => {
-      const tokens = getTokens(currentfilters);
 
       return targets.filter((path) => {
         if (byVideo && !isVideoFile(path)) {
@@ -49,7 +58,10 @@ export function filterTargets({
         const target = byVideo ? (path.split("/").pop() ?? "") : path;
         const normalizedTarget = normalize(target);
 
-        return tokens.every((token) => normalizedTarget.includes(token));
+        return normalizedFilters.every(
+          (token) =>
+            normalizedTarget && token && normalizedTarget.includes(token),
+        );
       });
     };
 

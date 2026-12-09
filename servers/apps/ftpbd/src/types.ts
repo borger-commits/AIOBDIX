@@ -1,45 +1,13 @@
-type Genre = "Documentary" | "Reality" | "Animation";
-type Lang =
-  | "hi"
-  | "bn"
-  | "en"
-  | "ta"
-  | "te"
-  | "kn"
-  | "ml"
-  | "ar"
-  | "pt-BR"
-  | "zh"
-  | "da"
-  | "nl"
-  | "fr"
-  | "de"
-  | "zh-HK"
-  | "id"
-  | "fa"
-  | "it"
-  | "ja"
-  | "ko"
-  | "es-MX"
-  | "no"
-  | "ur"
-  | "pl"
-  | "pt"
-  | "ru"
-  | "es"
-  | "sv"
-  | "zh-TW"
-  | "th"
-  | "tr"
-  | "vi";
+import { LANG_MAP } from "./constants.js";
 
+type LangCode = (typeof LANG_MAP)[number][1];
+type Genre = "Documentary" | "Reality" | "Animation" | "Wrestling";
 export type Source = {
   root: string;
   subpath: string;
-  category: Genre | Lang | "Others";
-  isYearBased?: Boolean;
+  category: Genre | LangCode | "other";
   isCollectionBased?: Boolean;
-  before?: number;
-
+  before?: Boolean;
+  year?: number;
   type: "movies" | "series" | "any";
 };

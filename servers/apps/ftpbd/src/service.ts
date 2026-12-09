@@ -1,4 +1,4 @@
-import { FtpDataSchema, type FtpData } from "./schema/ftp.js";
+import { FtpDataSchema, type FtpData } from "./schema.js";
 
 export async function getItems({
   root,
@@ -9,12 +9,11 @@ export async function getItems({
   subpath: string;
   lvl: number;
 }) {
-  const ftpBase = root + "/_h5ai/public/index.php";
   const start = performance.now();
   let duration: number;
-  let data: FtpData | null;
 
   try {
+    const ftpBase = new URL("/_h5ai/public/index.php", root);
     const res = await fetch(ftpBase, {
       method: "POST",
       body: JSON.stringify({
@@ -25,23 +24,23 @@ export async function getItems({
         },
       }),
     });
-    data = await res.json();
+    const data = await res.json();
     duration = performance.now() - start;
+
+    const parsed = FtpDataSchema.safeParse(data);
+    if (!parsed.success) {
+      console.error(parsed.error);
+      return [];
+    }
+    console.info(`Fetched items from ${root + subpath} in ${duration}ms`);
+
+    return parsed.data.items.filter((item) =>
+      decodeURIComponent(item.href).includes(decodeURIComponent(subpath)),
+    );
+    // .map((item) => ({ ...item, href: decodeURIComponent(item.href) }));
   } catch (e) {
     duration = performance.now() - start;
-    data = null;
     console.error("Timeout", duration);
-  }
-
-  console.info(`Fetched items from ${root + subpath} in ${duration}ms`);
-
-  const parsed = FtpDataSchema.safeParse(data);
-  if (!parsed.success) {
-    console.error(parsed.error);
     return [];
   }
-
-  return parsed.data.items.filter((item) =>
-    decodeURIComponent(item.href).includes(decodeURIComponent(subpath)),
-  );
 }

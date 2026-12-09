@@ -1,9 +1,17 @@
 {
   "files": [],
   "references": [
-    { "path": "./packages/shared" },
-    { "path": "./packages/utils" },
-    { "path": "./apps/ftpbd" },
-    { "path": "./apps/ctgmovies" },
+    {
+      "path": "./packages/shared"
+    },
+    {
+      "path": "./packages/utils"
+    },
+    {
+      "path": "./apps/ftpbd"
+    },
+    {
+      "path": "./apps/ctgfun"
+    },
   ],
 }

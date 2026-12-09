@@ -63,14 +63,14 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-  ctgmovies:
-    container_name: ctgmovies
-    image: ctgmovies:latest
+  ctgfun:
+    container_name: ctgfun
+    image: ctgfun:latest
     build:
       context: ./servers
       dockerfile: Dockerfile
       args:
-        APP: ctgmovies
+        APP: ctgfun
     restart: unless-stopped
     ports:
       - 7001:${PORT}

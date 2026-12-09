@@ -3,7 +3,7 @@ import { ADDONNAME } from "./constants.js";
 
 export const manifest: ManifestSchema = {
   id: "ftpbd",
-  version: "2.0.0",
+  version: "3.0.0",
   name: ADDONNAME,
   description: `Fetches content from ${ADDONNAME} index servers.`,
   resources: ["stream"],

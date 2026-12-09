@@ -7,6 +7,7 @@
     "rootDir": "src",
     "composite": true,
     "noEmit": false,
+    "types": ["node"],
   },
   "include": ["src"],
 }

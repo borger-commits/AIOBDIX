@@ -39,15 +39,16 @@ export function buildStreamSource({
     const bitrateMatches = decodedFilename.match(/(\d{1,2}bit)/i);
     const bitrate = bitrateMatches ? bitrateMatches[1] : "8bit";
     const dubbed = filename.toLowerCase().includes("dubbed");
+    const description = `${resolution}.${codec}.${bitrate}${dubbed ? `.dubbed` : ""}`;
     return {
       url: parsedUrl.href,
       name: resolution,
-      description: decodedFilename,
+      description,
       behaviorHints: {
         videoSize: size || undefined,
         filename: decodedFilename,
         notWebReady: !decodedFilename.includes("mp4") || !isHttps,
-        bingeGroup: `${ftpName}: ${resolution}.${codec}.${bitrate}${dubbed ? `.dubbed` : ""}`,
+        bingeGroup: `${ftpName}: ${description}`,
       },
     };
   } catch (e) {

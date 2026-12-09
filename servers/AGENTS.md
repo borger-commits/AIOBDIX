@@ -25,8 +25,8 @@ Keep addon-specific behavior in its app. Put code in `packages/shared/` or `pack
 Run checks from this workspace root. Each addon defines its own scripts in its `package.json`; for example:
 
 ```sh
-pnpm --filter @stream/ctgmovies typecheck
-pnpm --filter @stream/ctgmovies build
+pnpm --filter @stream/ctgfun typecheck
+pnpm --filter @stream/ctgfun build
 ```
 
 Use the corresponding app's package scripts when working on another addon.

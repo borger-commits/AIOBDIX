@@ -6,6 +6,7 @@ catalog:
   "@stremio-addon/sdk": ^1.1.0
   "@stremio-addon/zod": ^1.1.0
   "@types/express": ^5.0.3
+  "@types/node": ^26.6.11
   express: ^5.1.0
   tsx: ^4.23.15
   typescript: ^5.9.2

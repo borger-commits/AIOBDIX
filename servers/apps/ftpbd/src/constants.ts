@@ -1,336 +1,103 @@
 import { Source } from "./types.js";
+import items from "../data/ftpbd.json" with { type: "json" };
+import { checkIfCollection, getLangCode } from "./utils.js";
 export const ADDONNAME = "FTPBD";
+export const LANG_MAP = [
+  [/hong[-\s]?kong/i, "zh-HK"],
+  [/taiwan/i, "zh-TW"],
+  [/brazil/i, "pt-BR"],
+  [/mexic/i, "es-MX"],
+  [/english/i, "en"],
+  [/hindi/i, "hi"],
+  [/bangla|bengali/i, "bn"],
+  [/arabic/i, "ar"],
+  [/chinese/i, "zh"],
+  [/denmark|danish/i, "da"],
+  [/dutch/i, "nl"],
+  [/french/i, "fr"],
+  [/german/i, "de"],
+  [/indonesia/i, "id"],
+  [/iran/i, "fa"],
+  [/italian/i, "it"],
+  [/japan/i, "ja"],
+  [/korea/i, "ko"],
+  [/norw/i, "no"],
+  [/pakistan/i, "ur"],
+  [/polish/i, "pl"],
+  [/portugu/i, "pt"],
+  [/russia/i, "ru"],
+  [/spanish/i, "es"],
+  [/swed/i, "sv"],
+  [/\bthai/i, "th"],
+  [/turk/i, "tr"],
+  [/vietnam/i, "vi"],
+] as const;
+
 // * English, Dual Audio
-const FTP2: Source[] = [
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies",
-    category: "en",
-    type: "movies",
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies/Dual-Audio",
-    category: "en",
-    type: "movies",
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies/Dual-Audio/2015-&-Before",
-    category: "en",
-    type: "movies",
-    before: 2015,
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies/English-Movies-4K",
-    category: "en",
-    type: "movies",
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies/English-Movies-4K/4K-Film-Series",
-    category: "en",
-    type: "movies",
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies/English-Movies-4K/(2018)-&-Before",
-    category: "en",
-    type: "movies",
-    before: 2018,
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    subpath: "/FTP-2/English%20Movies/IMDB-TOP-250",
-    category: "en",
-    type: "movies",
-  },
-  {
-    root: "https://server2.ftpbd.net",
-    isCollectionBased: true,
-    subpath: "/FTP-2/English%20Movies/Movie-Series-Collection",
-    category: "en",
-    type: "movies",
-  },
-];
-
+const FTP2: Source[] = items["FTP-2"].map(({ href }) => ({
+  root: "https://server2.ftpbd.net",
+  category: "en",
+  subpath: href,
+  type: "movies",
+  before: /before/i.test(href),
+  isCollectionBased: checkIfCollection(href),
+  year: Number(href.match(/\b(19|20)\d{2}\b/)?.[0]) || undefined,
+}));
 //  * Hindi, south indian, bangla, forein, dual audio
-const FTP3: Source[] = [
-  // * series
-  {
+const FTP3: Source[] = items["FTP-3"]
+  .concat([
+    {
+      href: "https://server3.ftpbd.net/FTP-3/Bangla-Collection/BANGLA/Kolkata-Bangla-Movies/",
+    },
+    {
+      href: "https://server3.ftpbd.net/FTP-3/Bangla-Collection/BANGLA/Web-Series/",
+    },
+  ])
+  .map(({ href }) => ({
     root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Hindi TV Series",
-    category: "hi",
-    type: "series",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/South Indian TV Serias",
-    category: "Others",
-    type: "series",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Bangla Collection/BANGLA/Web-Series/",
-    category: "bn",
-    type: "series",
-  },
-
-  // * movies
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Hindi%20Movies",
-    category: "hi",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Hindi%20Movies/Hindi-4K-Movies",
-    category: "hi",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Bangla Collection/BANGLA/Kolkata-Bangla-Movies/",
-    category: "bn",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/South%20Indian%20Movies/",
-    category: "Others",
-    type: "movies",
-  },
-
-  // * Foreign language dir
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Arabic-Language",
-    category: "ar",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Brazilian-Movie",
-    category: "pt-BR",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Chinese-Language",
-    category: "zh",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Denmark-Movies",
-    category: "da",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Dutch-Language",
-    category: "nl",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/French-Language",
-    category: "fr",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/German-Language",
-    category: "de",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Hong-Kong",
-    category: "zh-HK",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Indonesian-Movie",
-    category: "id",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Iranian-Movies",
-    category: "fa",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Italian-Movie",
-    category: "it",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Japanese-Language",
-    category: "ja",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Korean-Language",
-    category: "ko",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Mexico-Language",
-    category: "es-MX",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Norwegian-Language",
-    category: "no",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Other-Language",
-    category: "Others",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Pakistani-Language",
-    category: "ur",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Polish-Language",
-    category: "pl",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Portuguese-Language",
-    category: "pt",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Russian-Language",
-    category: "ru",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Spanish-Language",
-    category: "es",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Swedish-Language",
-    category: "sv",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Taiwan",
-    category: "zh-TW",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Thai-Language",
-    category: "th",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Turkish-Language",
-    category: "tr",
-    type: "movies",
-  },
-  {
-    root: "https://server3.ftpbd.net",
-    subpath: "/FTP-3/Foreign Language Movies/Vietnamese-Language",
-    category: "vi",
-    type: "movies",
-  },
-];
-
+    category: getLangCode(href) || "other",
+    subpath: href,
+    type: href.toLowerCase().includes("movies") ? "movies" : "series",
+    before: /before/i.test(href),
+    isCollectionBased: checkIfCollection(href),
+    year: Number(href.match(/\b(19|20)\d{2}\b/)?.[0]) || undefined,
+  }));
 // const FTP4: Source[] = []; // ! Too slow
 
-const FTP5: Source[] = [
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Animation Movies",
-    category: "Animation",
-    type: "movies",
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Animation Movies/4K Movies",
-    category: "Animation",
-    type: "movies",
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Animation Movies/(2000) & Before",
-    category: "Animation",
-    type: "movies",
-    before: 2000,
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Animation Movies/Dual Audio",
-    category: "Animation",
-    type: "movies",
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Animation Movies/Dual Audio/2024 & Before",
-    category: "Animation",
-    type: "movies",
-    before: 2024,
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Animation Movies/Movie-Series-Collection",
-    category: "Animation",
-    isCollectionBased: true,
-    type: "movies",
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Anime--Cartoon-TV-Series",
-    category: "Animation",
-    type: "series",
-  },
-  {
-    root: "https://server5.ftpbd.net",
-    subpath: "/FTP-5/Documentary/",
-    category: "Documentary",
-    type: "any",
-  },
-];
+const FTP5: Source[] = items["FTP-5"].map(({ href }) => ({
+  root: "https://server5.ftpbd.net",
+  category: href.toLowerCase().includes("anim") ? "Animation" : "Documentary",
+  subpath: href,
+  type: href.toLowerCase().includes("documentary")
+    ? "any"
+    : href.toLowerCase().includes("movies")
+      ? "movies"
+      : "series",
+  before: /before/i.test(href),
+  isCollectionBased: checkIfCollection(href),
+  year: Number(href.match(/\b(19|20)\d{2}\b/)?.[0]) || undefined,
+}));
 
-const FTP7: Source[] = [
-  {
-    root: "https://server7.ftpbd.net",
-    subpath: "/FTP-7/WWE Wrestling",
-    category: "Others",
-    type: "movies",
-  },
-  {
-    root: "https://server7.ftpbd.net",
-    subpath: "/FTP-7/Awards-TV-Shows",
-    category: "Reality",
-    type: "series",
-  },
-];
+const FTP7: Source[] = items["FTP-7"].map(({ href }) => ({
+  root: "https://server7.ftpbd.net",
+  category: (() => {
+    const v = href.toLowerCase();
+    switch (true) {
+      case v.includes("aew"):
+        return "Wrestling";
+      case v.includes("wwe"):
+        return "Wrestling";
+      case v.includes("awards"):
+        return "Reality";
+      default:
+        return "other";
+    }
+  })(),
+  subpath: href,
+  type: "any",
+  before: /before/i.test(href),
+  isCollectionBased: false,
+  year: Number(href.match(/\b(19|20)\d{2}\b/)?.[0]) || undefined,
+}));
 
 export const SOURCES = [...FTP2, ...FTP3, ...FTP5, ...FTP7];
