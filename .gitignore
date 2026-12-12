@@ -2,7 +2,11 @@
 node_modules
 cache
 data
+!servers/apps/discoveryftp/data/
+servers/apps/discoveryftp/data/*
+!servers/apps/discoveryftp/data/seed.ts
 *bak*
 dist
 *mock*
 *html*
+discoveryftp

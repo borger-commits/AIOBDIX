@@ -1,4 +1,21 @@
 import { z } from "zod";
+
+const indexItemSchema = z.object({
+  href: z.string(),
+  time: z.number(),
+  size: z.number().nullable().optional(),
+  managed: z.boolean().optional(),
+  fetched: z.boolean().optional(),
+});
+
+export const IndexResponseSchema = z.object({
+  items: z.array(indexItemSchema),
+});
+
+export type IndexResponse = z.infer<typeof IndexResponseSchema>;
+
+export type IndexItem = z.infer<typeof indexItemSchema>;
+
 export const MetaSchema = z.object({
   name: z.string(),
   genres: z.array(z.string()),

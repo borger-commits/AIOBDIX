@@ -1,5 +1,4 @@
-import { getMeta } from "@stream/shared";
-import { isHttpsReachable } from "@stream/shared/health.js";
+import { getIndexItems, getMeta } from "@stream/shared";
 import {
   buildStreamSource,
   filterTargets,
@@ -10,7 +9,6 @@ import { Stream } from "@stremio-addon/sdk";
 import { AddonBuilder } from "@stremio-addon/zod";
 import { ADDONNAME, SOURCES } from "./constants.js";
 import { manifest } from "./manifest.js";
-import { getItems } from "./service.js";
 const builder = new AddonBuilder(manifest);
 
 builder.defineStreamHandler(async ({ id, type }) => {
@@ -24,10 +22,9 @@ builder.defineStreamHandler(async ({ id, type }) => {
   const streams = [] as Stream[];
 
   const filteredSources = (() => {
-    const sourcesByType =
-      type === "series"
-        ? SOURCES.filter((s) => s.type === "series" || s.type === "any")
-        : SOURCES.filter((s) => s.type === "movies" || s.type === "any");
+    const sourcesByType = SOURCES.filter(
+      (s) => s.type === type || s.type === "any",
+    );
     const sourcesByGenre = sourcesByType.filter((s) =>
       genres?.includes(s.category),
     );
@@ -60,7 +57,7 @@ builder.defineStreamHandler(async ({ id, type }) => {
 
   for (const source of filteredSources || []) {
     const { root, subpath, isCollectionBased, category } = source;
-    const items = await getItems({
+    const items = await getIndexItems({
       root,
       subpath,
       lvl: isCollectionBased || category === "Wrestling" ? 2 : 1,
@@ -102,7 +99,7 @@ builder.defineStreamHandler(async ({ id, type }) => {
           ? `Season-${Number(season)}`
           : "");
       // const lvl = type === "series" ? 1 : 2;
-      const fileItems = (await getItems({ root, subpath, lvl: 2 })).filter(
+      const fileItems = (await getIndexItems({ root, subpath, lvl: 2 })).filter(
         (item) => item.size,
       ); // results including fileItem href
 
@@ -132,13 +129,11 @@ builder.defineStreamHandler(async ({ id, type }) => {
       // console.log("🚀 ~ value:", targetFileItems);
 
       for (const fileItem of targetFileItems) {
-        const { https } = await isHttpsReachable(root, fileItem.href);
         const stream = buildStreamSource({
           ftpName: ADDONNAME,
-          isHttps: https,
           size: fileItem.size ? Number(fileItem.size) : undefined,
           subPath: fileItem.href,
-          dirUrl: root,
+          url: root,
         });
         if (stream) streams.push(stream);
       }

@@ -56,6 +56,7 @@ export function filterTargets({
         }
 
         const target = byVideo ? (path.split("/").pop() ?? "") : path;
+
         const normalizedTarget = normalize(target);
 
         return normalizedFilters.every(

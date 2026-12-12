@@ -63,6 +63,17 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+  iccftp:
+    container_name: iccftp
+    image: iccftp:latest
+    build:
+      context: ./servers
+      dockerfile: Dockerfile
+      args:
+        APP: iccftp
+    restart: unless-stopped
+    env_file:
+      - .env
   ctgfun:
     container_name: ctgfun
     image: ctgfun:latest
