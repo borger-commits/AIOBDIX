@@ -16,6 +16,9 @@ export function isVideoFile(value: string) {
   const cleanValue = value.toLowerCase().split("?")[0].split("#")[0];
   return VIDEO_EXTENSIONS.some((ext) => cleanValue.endsWith(ext));
 }
+export const isAudioFile = (name: string) =>
+  /\.audio\.[a-z]{2,3}\.[a-z0-9]+$/i.test(name);
+
 export function isSubtitleFile(value: string) {
   const SUBTITLE_EXTENSIONS = [
     ".srt",
@@ -32,6 +35,10 @@ export function isSubtitleFile(value: string) {
   const cleanValue = value.toLowerCase().split("?")[0].split("#")[0];
   return SUBTITLE_EXTENSIONS.some((ext) => cleanValue.endsWith(ext));
 }
+
+export const isPlayableVideo = (name: string) =>
+  isVideoFile(name) && !isAudioFile(name) && !isSubtitleFile(name);
+
 export function filterTargets({
   targets,
   filters,

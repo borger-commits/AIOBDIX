@@ -6,9 +6,9 @@ COPY . /usr/src/app
 WORKDIR /usr/src/app
 RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
     pnpm install --store-dir /var/cache/pnpm --frozen-lockfile
-RUN pnpm run -r build
-RUN pnpm --filter="${APP}" build
-RUN pnpm deploy --filter="${APP}" --prod /prod/app
+
+RUN pnpm --filter="${APP}..." build
+RUN pnpm --filter="${APP}" --prod deploy /prod/app
 
 FROM base AS app
 WORKDIR /app

@@ -5,6 +5,8 @@ import {
   findLang,
   findResolution,
   findSource,
+  isPlayableVideo,
+  isVideoFile,
 } from "./index.js";
 
 export function buildStreamSource({
@@ -39,6 +41,9 @@ export function buildStreamSource({
     const source = findSource(decodedUrl);
 
     const description = `${resolution}.${codec}.${bitrate}.${source}.${audio}`;
+    // console.log("🚀 ~ filename:", decodedFilename);
+
+    if (!isPlayableVideo(decodedFilename)) return null;
     return {
       url: parsedUrl.href,
       name: resolution,

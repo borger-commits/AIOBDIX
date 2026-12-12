@@ -30,10 +30,12 @@ builder.defineStreamHandler(async ({ id, type }) => {
   ];
 
   const filteredVideos = filterTargets({
-    filters: [title, `s${season}e${ep}`], //
+    filters: [title, season ? `s${season}e${ep}` : ""], //
     targets: fileUrls,
     byVideo: false, // improper namiing fallback
   });
+  // console.log("🚀 ~ value:", fileUrls);
+
   for (const video of filteredVideos || []) {
     const stream = buildStreamSource({
       ftpName: ADDONNAME,
