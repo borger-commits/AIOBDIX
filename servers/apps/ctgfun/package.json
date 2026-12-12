@@ -1,0 +1,26 @@
+{
+  "name": "@stream/ctgfun",
+  "version": "3.0.0",
+  "description": "Fetches content from CTGFun index servers.",
+  "main": "dist/server.js",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "PORT=3000 tsx watch --conditions=development src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server.js"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@stream/shared": "workspace:*",
+    "@stream/utils": "workspace:*",
+    "@stremio-addon/node-express": "catalog:",
+    "@stremio-addon/sdk": "catalog:",
+    "@stremio-addon/zod": "catalog:",
+    "cheerio": "^1.2.0",
+    "express": "catalog:",
+    "zod": "catalog:"
+  }
+}
