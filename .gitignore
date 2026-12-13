@@ -1,9 +1,7 @@
 *env*
+!.env.example
 node_modules
 cache
-!servers/apps/discoveryftp/data/
-servers/apps/discoveryftp/data/*
-!servers/apps/discoveryftp/data/seed.ts
 *bak*
 dist
 *mock*

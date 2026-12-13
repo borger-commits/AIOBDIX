@@ -2,16 +2,29 @@
 
 ## Overview
 
-- AIOBDIX is a unified setup for Aiostream, Aiometadata, and robust BDIX server addons.
+AIOBDIX is a unified setup for Aiostream, Aiometadata, and BDIX server addons.
 
-## Notes
+## Supported Addons
 
-- currently supports ftpbd, iccftp and ctgmovies.
+- `ftpbd`
+- `iccftp`
+- `ctgmovies`
 
-## Usage
+## Prerequisites
 
-- Clone
-- setup env
-- docker compose up -d build
-- input tmdb api key
-- enjoy!
+Before you begin, make sure you have:
+
+- Docker
+- Docker Compose
+
+## Setup
+
+1. Clone the repository.
+2. Configure your environment.
+3. Start the stack:
+
+   ```sh
+   docker compose up -d --build
+   ```
+
+4. Enter your TMDB API key when prompted.
