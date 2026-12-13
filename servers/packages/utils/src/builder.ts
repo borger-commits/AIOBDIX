@@ -21,16 +21,12 @@ export function buildStreamSource({
   ftpName: string;
 }): Stream | null {
   try {
-    const normalizedSubPath = (subPath ?? "").trim().replace(/\\/g, "/");
-    const normalizedurl = url.trim().replace(/\\/g, "/");
-    const baseUrl = normalizedurl.endsWith("/")
-      ? normalizedurl
-      : `${normalizedurl}/`;
-    const parsedUrl = normalizedSubPath
-      ? new URL(normalizedSubPath, baseUrl)
-      : new URL(baseUrl);
+    const normalizedSubPath = subPath ? subPath.trim().replace(/\\/g, "/") : "";
+    const normalizedRoot = url.trim().replace(/\\/g, "/");
+    const parsedUrl = new URL(normalizedSubPath, normalizedRoot);
+    const urlString = parsedUrl.href;
 
-    const decodedUrl = decodeURIComponent(url);
+    const decodedUrl = decodeURIComponent(urlString);
     const filename = parsedUrl.pathname.split("/").filter(Boolean).pop();
     const decodedFilename = decodeURIComponent(filename || "");
 

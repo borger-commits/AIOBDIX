@@ -17,7 +17,7 @@ services:
       - .env
     volumes:
       - ${DOCKER_DATA_DIR}/aiometadata/data:/app/addon/data
-      - ./aiometadata/getTmdb.ts:/app/addon/lib/getTmdb.ts
+    # - ./aiometadata/getTmdb.ts:/app/addon/lib/getTmdb.ts
     depends_on:
       aiometadata_redis:
         condition: service_healthy
