@@ -44,7 +44,7 @@ services:
       - ${AIOMETADATA_PORT}:${PORT}
     init: true
     environment:
-      - HOST_NAME=http://192.168.0.101:3232
+      - HOST_NAME=http://${HOST_IP}:3232
       - DATABASE_URI=sqlite://addon/data/db.sqlite
       - REDIS_URL=redis://aiometadata_redis:6379
       - META_TTL=21600

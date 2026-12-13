@@ -5,6 +5,7 @@ import {
   AIOMETADATA_UUID,
   isProduction,
   PORT,
+  HOST_IP,
 } from "./constants.js";
 
 export async function getIndexItems({
@@ -52,7 +53,7 @@ export async function getMeta({ id, type }: { id: string; type: ContentType }) {
   try {
     if (!AIOMETADATA_UUID) throw new Error("Please configure aiometadata uuid");
     const res = await fetch(
-      `http://${isProduction ? `aiometadata:${PORT}` : `192.168.0.101:${AIOMETADATA_PORT}`}/stremio/${AIOMETADATA_UUID}/meta/${type}/${extractedId}.json`,
+      `http://${isProduction ? `aiometadata:${PORT}` : `${HOST_IP}:${AIOMETADATA_PORT}`}/stremio/${AIOMETADATA_UUID}/meta/${type}/${extractedId}.json`,
     );
 
     const fetchDurationMs = performance.now() - startedAt;

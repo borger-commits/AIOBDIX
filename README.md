@@ -6,9 +6,9 @@ AIOBDIX is a unified setup for Aiostream, Aiometadata, and BDIX server addons.
 
 ## Supported Addons
 
-- `ftpbd`
-- `iccftp`
-- `ctgmovies`
+- `FTPBD`
+- `ICCFTP`
+- `CTGMOVIES`
 
 ## Prerequisites
 
