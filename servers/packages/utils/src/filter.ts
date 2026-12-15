@@ -35,6 +35,8 @@ export function isSubtitleFile(value: string) {
   const cleanValue = value.toLowerCase().split("?")[0].split("#")[0];
   return SUBTITLE_EXTENSIONS.some((ext) => cleanValue.endsWith(ext));
 }
+export const isFile = (name: string) =>
+  isVideoFile(name) || isAudioFile(name) || isSubtitleFile(name);
 
 export const isPlayableVideo = (name: string) =>
   isVideoFile(name) && !isAudioFile(name) && !isSubtitleFile(name);
@@ -56,9 +58,9 @@ export function filterTargets({
         .flatMap((filter) => filter.split(/\s+/))
         .map(normalize)
         .filter(Boolean);
-
-      return targets.filter((path) => {
-        if (byVideo && !isVideoFile(path)) {
+      const uniqueTargets = [...new Set(targets)];
+      return uniqueTargets.filter((path) => {
+        if (byVideo && !isPlayableVideo(path)) {
           return false;
         }
 

@@ -1,10 +1,10 @@
 import { getRouter } from "@stremio-addon/node-express";
 import { isProduction, PORT } from "@stream/shared";
 import { addonInterface } from "./addon.js";
-import express from "express";
+import express, { type Express } from "express";
 import { ADDONNAME } from "./constants.js";
 
-const app = express();
+export const app: Express = express();
 
 app.use("/", getRouter(addonInterface));
 app.get("/", (_, res) => res.redirect("/manifest.json"));

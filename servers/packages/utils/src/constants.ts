@@ -39,7 +39,7 @@ export const LANGS = [
 export const GENRES = [
   [/\banim/i, "Animation"],
   [/\bdoc/i, "Documentary"],
-  [/\breal/i, "Reality"],
+  // [/\breal/i, "Reality"],
   [/\b(?:wwe|aew|hpw)/i, "Wrestling"],
-  [/\b(?:awards|special)/i, "Awards"],
+  [/\b(?:awards|special|real)/i, "Reality"],
 ] as const;

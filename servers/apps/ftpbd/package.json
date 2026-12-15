@@ -9,7 +9,10 @@
     "dev": "PORT=3000 tsx watch --conditions=development src/server.ts",
     "seed": "tsx data/seed.ts",
     "typecheck": "tsc --noEmit",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+     "test": "vitest",
+    "test:run": "vitest run",
+    "coverage": "vitest run --coverage"
   },
   "keywords": [],
   "license": "MIT",

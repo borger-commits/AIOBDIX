@@ -163,6 +163,8 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
 
+  packages/test: {}
+
   packages/utils:
     dependencies:
       '@stremio-addon/sdk':

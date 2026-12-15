@@ -4,11 +4,13 @@ import {
   filterTargets,
   isVideoFile,
   isSubtitleFile,
+  isFile,
 } from "@stream/utils";
 import { Stream } from "@stremio-addon/sdk";
 import { AddonBuilder } from "@stremio-addon/zod";
 import { ADDONNAME, SOURCES } from "./constants.js";
 import { manifest } from "./manifest.js";
+import { Item } from "./schema.js";
 const builder = new AddonBuilder(manifest);
 
 builder.defineStreamHandler(async ({ id, type }) => {
@@ -28,6 +30,7 @@ builder.defineStreamHandler(async ({ id, type }) => {
     const sourcesByGenre = sourcesByType.filter((s) =>
       genres?.includes(s.category),
     );
+
     const sourcesByContent = sourcesByType.filter(
       ({ category }) =>
         category === "Wrestling" && /\b(?:wwe|aew)\b/i.test(description),
@@ -54,6 +57,7 @@ builder.defineStreamHandler(async ({ id, type }) => {
             (s.before && s.year && s.year >= Number(year)),
       );
   })();
+  // console.log("🚀 ~ filteredSources:", genres);
 
   for (const source of filteredSources || []) {
     const { root, subpath, isCollectionBased, category } = source;
@@ -68,28 +72,26 @@ builder.defineStreamHandler(async ({ id, type }) => {
         category === "Wrestling" && type === "series" ? null : String(year),
         title,
       ].filter((i) => i !== null); //  Place year first to fallback to year based grouping
-      const filteredPaths = new Set(
-        filterTargets({
-          targets: items.map((item) => item.href),
-          filters,
-          byVideo: Boolean(isCollectionBased || category === "Wrestling"),
-        }),
-      );
+      const filteredPaths = filterTargets({
+        targets: items.map((item) => item.href),
+        filters,
+        byVideo: Boolean(isCollectionBased || category === "Wrestling"),
+      });
 
-      const parentItems = new Map<string, (typeof items)[number]>();
-
+      const temp: Item[] = [];
       for (const item of items) {
-        if (!filteredPaths.has(item.href)) continue;
+        const { href } = item;
+        if (!filteredPaths?.includes(href)) continue;
 
-        const href =
-          isVideoFile(item.href) || isSubtitleFile(item.href)
-            ? item.href.split("/").slice(0, -1).join("/")
-            : item.href;
-        parentItems.set(href, { ...item, href });
+        const resolvedHref = isFile(href)
+          ? href.split("/").slice(0, -1).join("/")
+          : href;
+        temp.push({ ...item, href: resolvedHref });
       }
 
-      return [...parentItems.values()];
+      return temp;
     })();
+    // console.log("🚀 ~ parentFolderItems:", parentFolderItems);
 
     if (!parentFolderItems.length) continue;
     for (const parentFolderItem of parentFolderItems) {
